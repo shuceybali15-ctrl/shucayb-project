@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <style>
+        /* Guud ahaan Qaabdhismeedka (Sawirka 1000348059.jpg) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+            background-color: #e2f3e4; /* Midabka asalka ah ee cagaarka khafiifka ah */
+        }
+
+        /* Dhinaca Sidebar-ka */
+        .sidebar {
+            width: 240px;
+            background-color: #4f5d5e; /* Midabka jidinka madow ee sawirka ku jira */
+            color: white;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            padding: 10px 25px;
+            margin-bottom: 30px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            padding: 15px 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        .sidebar ul li:hover, .sidebar ul li.active {
+            background-color: #617374;
+            font-weight: bold;
+        }
+
+        /* Meesha Content-ka uu ku bandhagmayo */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+        }
+
+        /* Banner-ka sare ee madow (Header) */
+        .page-header {
+            background-color: #4a595a;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Card-ka weyn ee macluumaadka */
+        .content-card {
+            background-color: #f7fdf8;
+            border: 1px solid #d0ebd3;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* Qaybaha qarsoon bilowgii */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active-tab {
+            display: block;
+        }
+
+        /* Bogga Home (Sawirka 1000348059.jpg) */
+        .home-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .home-text {
+            color: #555;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* Shaxda Ardayda (Sawirka 1000348068.jpg) */
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background-color: white;
+        }
+
+        .student-table th, .student-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .student-table th {
+            background-color: #56a3a6;
+            color: white;
+        }
+
+        .student-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #ccc;
+            display: inline-block;
+        }
+
+        /* Badhamada (Buttons) */
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .btn-edit { background-color: #4caf50; }
+        .btn-delete { background-color: #e91e63; }
+        .btn-save { background-color: #4caf50; margin-top: 15px; padding: 10px 20px; }
+
+        /* Bogga Settings (Sawirka 1000348062.jpg) */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #444;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #fff;
+        }
+
+        /* Bogga Logout (Sawirka 1000348065.jpg) */
+        .logout-box {
+            text-align: center;
+        }
+        .logout-box p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar">
+        <h2>Dashboard</h2>
+        <ul>
+            <li class="active" onclick="switchTab('home', this)">Home</li>
+            <li onclick="switchTab('students', this)">Students</li>
+            <li onclick="switchTab('settings', this)">Settings</li>
+            <li onclick="switchTab('logout', this)">Logout</li>
+        </ul>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        
+        <!-- HOME TAB (Sawirka 1000348059.jpg) -->
+        <div id="home" class="tab-content active-tab">
+            <div class="page-header">Welcome to Student Dashboard</div>
+            <div class="content-card">
+                <h3 class="home-title">Hello Administrator 👋</h3>
+                <p class="home-text">Use the sidebar to manage students, adjust settings, or securely logout.</p>
+                <p class="home-text" style="margin-top: 10px;">This dashboard helps you track, update, and organize student information easily.</p>
+            </div>
+        </div>
+
+        <!-- STUDENTS TAB (Sawirka 1000348068.jpg) -->
+        <div id="students" class="tab-content">
+            <div class="page-header">Student Information Dashboard</div>
+            <div class="content-card" style="padding: 15px; overflow-x: auto;">
+                <table class="student-table">
+                    <thead>
+                        <tr>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>ID</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Gender</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><div class="avatar" style="background-color: #a3c1ad;"></div></td>
+                            <td>Ahmed Ali</td>
+                            <td>C1240001</td>
+                            <td>Hodan</td>
+                            <td>Single</td>
+                            <td>Male</td>
+                            <td><button class="btn btn-edit">Edit</button></td>
+                            <td><button class="btn btn-delete">Delete</button></td>
+                        </tr>
+                        <tr>
+                            <td><div class="avatar" style="background-color: #ceb1be;"></div></td>
+                            <td>Leyla Noor</td>
+                            <td>C1240002</td>
+                            <td>Kaxda</td>
+                            <td>Married</td>
+                            <td>Female</td>
+                            <td><button class="btn btn-edit">Edit</button></td>
+                            <td><button class="btn btn-delete">Delete</button></td>
+                        </tr>
+                        <tr>
+                            <td><div class="avatar" style="background-color: #b0c4de;"></div></td>
+                            <td>Sami Yusuf</td>
+                            <td>C1240003</td>
+                            <td>Wadajir</td>
+                            <td>Single</td>
+                            <td>Male</td>
+                            <td><button class="btn btn-edit">Edit</button></td>
+                            <td><button class="btn btn-delete">Delete</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SETTINGS TAB (Sawirka 1000348062.jpg) -->
+        <div id="settings" class="tab-content">
+            <div class="page-header">Settings</div>
+            <div class="content-card">
+                <h3 style="margin-bottom: 20px; color: #333;">Profile Settings</h3>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" placeholder="Your username">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Your email address">
+                </div>
+                <div class="form-group">
+                    <label>Theme</label>
+                    <select>
+                        <option>Dark</option>
+                        <option selected>Light</option>
+                    </select>
+                </div>
+                <button class="btn btn-save">Save Settings</button>
+            </div>
+        </div>
+
+        <!-- LOGOUT TAB (Sawirka 1000348065.jpg) -->
+        <div id="logout" class="tab-content">
+            <div class="page-header">Logout</div>
+            <div class="content-card logout-box">
+                <h3 style="color: #d9534f; margin-bottom: 15px;">You are now logged out.</h3>
+                <p>Thank you for using the Student Dashboard. Click below to return to the homepage or log back in.</p>
+                <button class="btn btn-edit" style="padding: 10px 20px;" onclick="document.querySelector('.sidebar ul li').click()">Return to Home</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript si bogagga loogu dhex gudbo -->
+    <script>
+        function switchTab(tabId, element) {
+            // Qari dhammaan qaybaha boggaga
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active-tab'));
+
+            // Ka saar firfircoonida (active) dhammaan liisaska sidebar-ka
+            const links = document.querySelectorAll('.sidebar ul li');
+            links.forEach(link => link.classList.remove('active'));
+
+            // Muuji bogga la riixay
+            document.getElementById(tabId).classList.add('active-tab');
+            
+            // Ka dhig liiska la riixay mid firfircoon
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>
